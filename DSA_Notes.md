@@ -58,7 +58,7 @@ Learned: 2027-01-02 · Confidence: 4/5 · Reviews: day 1 ⬜ day 3 ⬜ day 7 ⬜
 - **Still to learn (sir's list):** hash functions, chaining, open addressing, load factor and rehashing, LRU cache.
 
 ## Two pointers
-Learned: 2027-01-02 · Confidence: ?/5 · Reviews: day 1 ⬜ day 3 ⬜ day 7 ⬜
+Learned: 2027-01-02 · Confidence: 2/5 (extra practice: LC 344 at day-1 review) · Reviews: day 1 ⬜ day 3 ⬜ day 7 ⬜
 - **Recognise when:** compare/pair from both ends, palindromes, reversing in place, pair-sum in a **sorted** array, need O(1) extra space.
 - **Core idea (one line):** L at the start, R at the end, move them inwards based on a comparison; stop when they meet.
 - **Template code:**
@@ -75,3 +75,20 @@ Learned: 2027-01-02 · Confidence: ?/5 · Reviews: day 1 ⬜ day 3 ⬜ day 7 ⬜
 - **Edge cases / traps:** empty / all-junk string → True; case (`'Madam'`); non-alphanumerics (`'ab_a'`); one `enumerate` index can't skip each side independently; `while L < R` stops at the middle.
 - **Problems I solved:** LC 125 Valid Palindrome (simple + two pointers)
 - **Interview line:** "I put one pointer at each end, skip non-alphanumerics on each side independently, and compare lowercase characters moving inwards. O(n) time, O(1) space because I never build a cleaned copy."
+
+## Sliding window
+Learned: 2027-01-02 · Confidence: ?/5 · Reviews: day 1 ⬜ day 3 ⬜ day 7 ⬜
+- **Recognise when:** contiguous subarray/substring, or order matters ("buy before sell"), plus max/min/longest/shortest/at most K.
+- **Core idea (one line):** keep a window [L, R]; R moves forward every step, L only moves when the window stops being useful.
+- **Template code:**
+  ```python
+  best, L = 0, prices[0]
+  for x in prices[1:]:
+      if x < L: L = x
+      else: best = max(best, x - L)
+  return best
+  ```
+- **Complexity:** O(n) time, O(1) space (brute force O(n²)).
+- **Edge cases / traps:** `L` must live outside the loop; start `L` at `prices[0]`, not 0; don't peek at `ind + 1` / `ind + 2`; falling prices → 0; single day → 0; empty list crashes.
+- **Problems I solved:** LC 121 Best Time to Buy and Sell Stock (brute + sliding window)
+- **Interview line:** "I walk once, keeping the cheapest price so far as my buy day. Each day I either find a cheaper buy or check if selling today beats my best profit. O(n) time, O(1) space."

@@ -1,6 +1,6 @@
 # Arrays: questions and answers
 
-Runnable solutions with tests: [`valid_palindrome.py`](valid_palindrome.py)
+Runnable solutions with tests: [`valid_palindrome.py`](valid_palindrome.py), [`best_time_stock.py`](best_time_stock.py)
 
 ## Two pointers
 
@@ -56,6 +56,48 @@ def is_palindrome(s):
 - `x += x` instead of `temp += x`: the helper returned `""`, so everything looked like a palindrome.
 - Don't name a variable `str`; it hides the built-in.
 - Said O(n) space for the two-pointer version: two overwritten ints are O(1).
+
+## Sliding window
+
+**Q6. LC 121 Best Time to Buy and Sell Stock, brute force.**
+```python
+def max_profit_brute(prices):
+    best = 0
+    for i in range(len(prices)):
+        for j in range(i + 1, len(prices)):
+            best = max(best, prices[j] - prices[i])
+    return best
+```
+**A:** Try every buy day with every later sell day. **Time O(n²), space O(1).**
+
+---
+
+**Q7. LC 121, optimal (sliding window).**
+```python
+def max_profit(prices):
+    best = 0
+    L = prices[0]                 # cheapest buy so far
+    for x in prices[1:]:          # x = today's sell price
+        if x < L:
+            L = x
+        elif x - L > best:
+            best = x - L
+    return best
+```
+**A:** Keep the cheapest price seen so far; each day, either buy cheaper or check the profit. **Time O(n), space O(1).**
+
+---
+
+**Q8. Traps I hit**
+- Resetting `L` inside the loop: it forgets the cheapest day and only compares neighbours.
+- `prices[ind + 2]`: peeking ahead runs off the end (IndexError). Let the loop be `R`.
+- `L = 0`: pretends a free buy day exists, so profit = today's price. Start at `prices[0]`.
+- Empty list crashes on `prices[0]`; state the assumption in an interview.
+
+## How to recognise sliding window
+- **Contiguous** subarray / substring, or "buy before sell" (order matters)
+- Max / min / longest / shortest / "at most K"
+- Brute force is "every start × every end" (O(n²)) → keep a window and move its edges instead
 
 ## How to recognise two pointers
 - Compare or pair items from **both ends** (palindrome, reverse, "pair in a **sorted** array that sums to X")
