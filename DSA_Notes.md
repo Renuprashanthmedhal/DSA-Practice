@@ -15,7 +15,7 @@ Learned: YYYY-MM-DD · Reviews: day 1 ⬜ day 3 ⬜ day 7 ⬜
 -->
 
 ## Big-O and complexity
-Learned: 2026-12-30 · Confidence: 3/5 · Reviews: day 1 ⬜ day 3 ⬜ day 7 ⬜
+Learned: 2026-12-30 · Confidence: 3/5 · Reviews: day 1 ⬜ (missed) day 3 ✅ (2027-01-02) day 7 ⬜
 - **Recognise when:** every problem. Always state time AND space at the end of a solution.
 - **Core idea (one line):** how fast the work (time) or new storage (space) grows as input n grows.
 - **Template (reading code):**
@@ -34,3 +34,25 @@ Learned: 2026-12-30 · Confidence: 3/5 · Reviews: day 1 ⬜ day 3 ⬜ day 7 ⬜
   - time and space are separate questions: two loops can be O(n²) time but O(1) space
 - **Problems I solved:** `00_big_o/complexity_quiz.py` (12/12, after fixing Q3, Q4, Q5, Q6); space quiz (got `doubled` wrong at first: list grows → O(n))
 - **Interview line:** "This is O(n²) time because for each element I scan the rest, and O(1) extra space since I only keep two indices. A hash set gets it to O(n) time at the cost of O(n) space."
+
+## Hash tables (sprint: set/dict basics)
+Learned: 2027-01-02 · Confidence: ?/5 · Reviews: day 1 ⬜ day 3 ⬜ day 7 ⬜
+- **Recognise when:** "seen before?", duplicates, counting/frequency, "find a pair that sums to X" in an unsorted array, or a nested loop whose inner loop is just searching.
+- **Core idea (one line):** trade O(n) memory for O(1) lookups, turning O(n²) into O(n).
+- **Template code:**
+  ```python
+  seen = {}                      # or set()
+  for i, x in enumerate(nums):
+      if target - x in seen:     # check first...
+          return [seen[target - x], i]
+      seen[x] = i                # ...then store
+  ```
+- **Complexity:** set/dict lookup and insert O(1) average · Two Sum O(n) time, O(n) space · brute force O(n²) time, O(1) space.
+- **Edge cases / traps:**
+  - `x in list` is O(n); use a set/dict
+  - check before storing so an element doesn't pair with itself (`[3, 3]`, target 6)
+  - `range(...)` gives indices; use `nums[j]` for the value (don't `enumerate` a range)
+  - `len(set(nums)) < len(nums)` is neat but can't exit early
+- **Problems I solved:** LC 217 Contains Duplicate, LC 1 Two Sum (brute + dict)
+- **Interview line:** "Brute force checks every pair in O(n²). Instead I walk once and keep a dict of value → index; for each number I check if its complement is already there in O(1), so it's O(n) time and O(n) space."
+- **Still to learn (sir's list):** hash functions, chaining, open addressing, load factor and rehashing, LRU cache.
